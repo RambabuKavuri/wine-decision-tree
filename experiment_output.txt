@@ -1,0 +1,64 @@
+SHEET 5 - WINE DECISION TREE EXPERIMENT
+Dataset: sklearn load_wine | samples=178 | features=13 | classes=[np.str_('class_0'), np.str_('class_1'), np.str_('class_2')]
+Stratified split 60/20/20 (seed=42): train=106, development=36, test=36
+
+1) Training-fold comparison: 5-fold stratified CV, macro F1
+depth=1: folds=[0.5259, 0.5139, 0.4889, 0.4889, 0.4978], mean=0.5031
+depth=3: folds=[1.0, 0.8963, 0.9521, 0.907, 0.9521], mean=0.9415
+depth=5: folds=[1.0, 1.0, 0.9521, 0.9501, 0.9521], mean=0.9709
+
+2) Shallow vs unrestricted tree
+shallow depth=1: train_acc=0.6509, dev_acc=0.6389, train_macroF1=0.5163, dev_macroF1=0.5095
+unrestricted: train_acc=1.0000, dev_acc=0.9722, train_macroF1=1.0000, dev_macroF1=0.9740
+
+3) Development-fold grid search
+{'max_depth': 1, 'min_samples_leaf': 1}: dev_cv_macroF1=0.4798 +/- 0.0671
+{'max_depth': 1, 'min_samples_leaf': 2}: dev_cv_macroF1=0.4798 +/- 0.0671
+{'max_depth': 1, 'min_samples_leaf': 4}: dev_cv_macroF1=0.4798 +/- 0.0671
+{'max_depth': 3, 'min_samples_leaf': 1}: dev_cv_macroF1=0.8576 +/- 0.0488
+{'max_depth': 3, 'min_samples_leaf': 2}: dev_cv_macroF1=0.8576 +/- 0.0488
+{'max_depth': 3, 'min_samples_leaf': 4}: dev_cv_macroF1=0.8576 +/- 0.0488
+{'max_depth': 5, 'min_samples_leaf': 1}: dev_cv_macroF1=0.8576 +/- 0.0488
+{'max_depth': 5, 'min_samples_leaf': 2}: dev_cv_macroF1=0.8576 +/- 0.0488
+{'max_depth': 5, 'min_samples_leaf': 4}: dev_cv_macroF1=0.8576 +/- 0.0488
+{'max_depth': None, 'min_samples_leaf': 1}: dev_cv_macroF1=0.8576 +/- 0.0488
+{'max_depth': None, 'min_samples_leaf': 2}: dev_cv_macroF1=0.8576 +/- 0.0488
+{'max_depth': None, 'min_samples_leaf': 4}: dev_cv_macroF1=0.8576 +/- 0.0488
+Selected tree: {'max_depth': 3, 'min_samples_leaf': 1}; development CV macro F1=0.8576
+
+4) HELD-OUT TEST RESULT
+Confusion matrix (rows=actual, columns=predicted; classes 0,1,2):
+[[11  1  0]
+ [ 1 14  0]
+ [ 0  0  9]]
+Accuracy=0.9444; Macro F1=0.9500
+Per-class precision / recall / F1:
+              precision    recall  f1-score   support
+
+     class_0     0.9167    0.9167    0.9167        12
+     class_1     0.9333    0.9333    0.9333        15
+     class_2     1.0000    1.0000    1.0000         9
+
+    accuracy                         0.9444        36
+   macro avg     0.9500    0.9500    0.9500        36
+weighted avg     0.9444    0.9444    0.9444        36
+
+5) One class error
+Example test row 4: actual class_1, predicted class_0.
+The tree's limited threshold-based splits can group samples with overlapping feature patterns into the same leaf.
+
+6) Separate numeric regression example
+Actual=[11.0, 13.0], predicted=[11.0, 13.0]
+MAE=0.0000; RMSE=0.0000; R2=1.0000
+
+Observations: depth 1 may underfit; unrestricted trees can overfit. Macro F1 weights classes equally. The test set is held back until final evaluation.
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
